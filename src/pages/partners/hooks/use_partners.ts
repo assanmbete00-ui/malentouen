@@ -1,6 +1,6 @@
 import useTranslate from "@hooks/use_translate";
 
-import { PARTNERS } from "@data/partners";
+import { PARTNERS, PARTNERS_ASSETS } from "@data/partners";
 
 import {
   PARTNERS_BANNER,
@@ -11,7 +11,6 @@ import {
 } from "../config";
 
 import type { PartnersPageData } from "../types";
-import { PARTNERS_ASSETS } from "@pages/home/sub_components/partners/config/partners_assets";
 
 export default function usePartners(): PartnersPageData {
   const { translate } = useTranslate();

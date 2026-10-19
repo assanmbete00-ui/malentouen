@@ -1,8 +1,9 @@
 import type { SxProps, Theme } from "@mui/material";
+import { PUBLIC_TOP_BAR_HEIGHT } from "@constants/layout";
 
 const container = (transparent: boolean): SxProps<Theme> => ({
   width: "100%",
-  minHeight: 40,
+  minHeight: PUBLIC_TOP_BAR_HEIGHT,
   bgcolor: transparent ? "transparent" : "primary.main",
   color: "primary.contrastText",
   display: { xs: "none", md: "flex" },

@@ -32,7 +32,7 @@ export const ORGANIZATION = {
   region: "Ouest",
   division: "Noun",
   arrondissement: "Malentouen",
-  address: "Malentouen, Cameroun",
+  address: "Malentouen, département du Noun, région de l’Ouest, Cameroun",
 
   latitude: 0,
   longitude: 0,
@@ -41,7 +41,7 @@ export const ORGANIZATION = {
   // Contact
   // ==========================================================
   phone: "+237 657 53 43 92",
-  email: "contact@chefferiemalentouen.cm",
+  email: "contact@malentouen.org",
   website: "https://assanmbete00-ui.github.io/malentouen/",
 
   // ==========================================================

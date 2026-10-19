@@ -1,6 +1,6 @@
 import type { SxProps, Theme } from "@mui/material";
 
-import { HEADER_CONFIG } from "@components/header/config/header_config";
+import { PUBLIC_HEADER_HEIGHT, PUBLIC_TOP_BAR_HEIGHT } from "@constants/layout";
 
 const root: SxProps<Theme> = {
   position: "relative",
@@ -36,8 +36,8 @@ const contentWrapper: SxProps<Theme> = {
   justifyContent: "center",
 
   pt: {
-    xs: `calc(${HEADER_CONFIG.HEADER_HEIGHT}px + 32px)`,
-    md: `calc(${HEADER_CONFIG.TOP_BAR_HEIGHT + HEADER_CONFIG.HEADER_HEIGHT}px + 36px)`,
+    xs: `calc(${PUBLIC_HEADER_HEIGHT}px + 32px)`,
+    md: `calc(${PUBLIC_TOP_BAR_HEIGHT + PUBLIC_HEADER_HEIGHT}px + 36px)`,
   },
 
   pb: {

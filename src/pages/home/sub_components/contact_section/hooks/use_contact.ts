@@ -1,4 +1,5 @@
 import useTranslate from "@hooks/use_translate";
+import { ORGANIZATION } from "@constants/organization";
 
 import { CONTACT_CONFIG } from "../config/contact_config";
 import { CONTACT_ITEMS } from "../config/contact_items";
@@ -21,7 +22,7 @@ export default function useContact() {
     id: item.id,
     icon: item.icon,
     label: translate(item.labelKey),
-    value: translate(item.valueKey),
+    value: "valueField" in item ? ORGANIZATION[item.valueField] : translate(item.valueKey),
   }));
 
   const map = {
