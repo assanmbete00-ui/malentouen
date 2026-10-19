@@ -92,7 +92,7 @@ export const navItem = (active: boolean): SxProps<Theme> => ({
   gap: 1.5,
   px: 1.5,
   py: 1,
-  borderRadius: radius.md,
+  borderRadius: `${radius.md}px`,
   cursor: "pointer",
   position: "relative",
   transition: `background-color ${motion.fast} ${motion.easing}, color ${motion.fast} ${motion.easing}`,
