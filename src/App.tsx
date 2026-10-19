@@ -3,7 +3,6 @@ import { ThemeProvider } from "@mui/material/styles";
 import { RouterProvider } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 
-import { AppContextProvider } from "@contexts/app_context";
 import AuthProvider from "@contexts/auth/auth_provider";
 import theme from "@constants/theme";
 import router from "@navigations/router";
@@ -16,9 +15,7 @@ export default function App() {
       <CssBaseline />
 
       <AuthProvider>
-        <AppContextProvider>
-          <RouterProvider router={router} />
-        </AppContextProvider>
+        <RouterProvider router={router} />
       </AuthProvider>
 
       <ToastContainer position="top-right" autoClose={3000} />

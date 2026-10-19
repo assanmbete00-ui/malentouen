@@ -3,7 +3,6 @@ import { type RouteObject } from "react-router-dom";
 import ErrorPage from "@pages/error";
 
 import MainLayout from "@layouts/main_layout";
-import { MainPageContextProvider } from "@contexts/page_context/main/main_page_context";
 
 import Home from "@pages/home";
 import About from "@pages/about";
@@ -21,7 +20,6 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
       >
         <Home />
@@ -34,7 +32,6 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
       >
         <About />
@@ -47,7 +44,6 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
       >
         <Events />
@@ -60,7 +56,6 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
       >
         <Cultures />
@@ -73,7 +68,6 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
       >
         <News />
@@ -86,7 +80,6 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
       >
         <NewsArticle />
@@ -99,7 +92,6 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
       >
         <Projects />
@@ -112,7 +104,6 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
       >
         <Partners />
@@ -125,7 +116,6 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
       >
         <Contact />

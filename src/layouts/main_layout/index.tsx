@@ -15,7 +15,6 @@ import styles from "./styles";
 
 type MainLayoutProps = {
   children: ReactNode;
-  ContextProvider?: ComponentType<{ children: ReactNode }>;
   FooterComponent?: ComponentType;
   bgColor?: "primary" | "secondary";
   disableContainer?: boolean;
@@ -23,7 +22,6 @@ type MainLayoutProps = {
 
 export default function MainLayout({
   children,
-  ContextProvider,
   FooterComponent = Footer,
   bgColor = "secondary",
   disableContainer = false,
@@ -50,11 +48,7 @@ export default function MainLayout({
     <BaseLayout bgColor={bgColor}>
       <ScrollToTop />
 
-      {ContextProvider ? (
-        <ContextProvider>{content}</ContextProvider>
-      ) : (
-        content
-      )}
+      {content}
     </BaseLayout>
   );
 }

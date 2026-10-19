@@ -7,7 +7,7 @@ import CULTURAL_CEREMONY_IMAGE from "@assets/images/cultures/traditions/ceremoni
 import { EVENTS_AGENDA, EVENTS_BANNER, EVENTS_PAST } from "../config";
 import type { EventsItem, EventsPageData } from "../types";
 
-const EVENT_IMAGES: Record<string, string> = {
+const EVENT_IMAGES: Partial<Record<string, string>> = {
   festival: CEREMONY_IMAGE,
   council: PALACE_IMAGE,
   culture: CULTURAL_CEREMONY_IMAGE,
@@ -43,7 +43,7 @@ export default function useEvents(): EventsPageData {
 
   const mapEvent = (item: (typeof EVENTS)[number]): EventsItem => ({
     id: item.id,
-    image: EVENT_IMAGES[item.id],
+    image: EVENT_IMAGES[item.id] ?? "",
     imageAlt: translate(item.titleKey),
     category: translate(item.categoryKey),
     date: formatDate(item.date),

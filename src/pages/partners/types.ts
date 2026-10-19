@@ -1,18 +1,7 @@
+import type { PageBannerProps } from "@components/page_banner/types";
+
 export type PartnersPageData = {
-  banner: {
-    background: {
-      image: string;
-      alt: string;
-      position: string;
-    };
-    breadcrumb: Array<{
-      label: string;
-      href?: string;
-    }>;
-    eyebrow: string;
-    title: string;
-    description: string;
-  };
+  banner: PageBannerProps;
   overview: {
     id: string;
     eyebrow: string;

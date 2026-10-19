@@ -27,5 +27,3 @@ export type ChiefMessageOptions = {
   showSignature: boolean;
   showAction: boolean;
 };
-
-export type ChiefMessageProps = {};

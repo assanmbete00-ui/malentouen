@@ -1,12 +1,6 @@
 import type { ReactNode } from "react";
 import type { MediaLightboxLabels } from "@components/media_lightbox/types";
-
-export type CulturalGalleryItem = {
-  id: string;
-  image: string;
-  imageAlt: string;
-  title: ReactNode;
-};
+import type { GalleryItem } from "../../types";
 
 export type CulturalGallerySectionProps = {
   id: string;
@@ -14,5 +8,5 @@ export type CulturalGallerySectionProps = {
   title: ReactNode;
   description: ReactNode;
   lightboxLabels: MediaLightboxLabels;
-  items: CulturalGalleryItem[];
+  items: GalleryItem[];
 };
