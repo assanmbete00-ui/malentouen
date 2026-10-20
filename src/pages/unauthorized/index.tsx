@@ -1,9 +1,11 @@
+import { useNavigate } from "react-router-dom";
 import { Stack, Typography } from "@mui/material";
 import Button from "@components/button";
 import Dialog from "@components/dialog";
 import useTranslate from "@hooks/use_translate";
 
 export default function UnauthorizedPage() {
+  const navigate = useNavigate();
   const { translate } = useTranslate();
 
   const handleClickGo = () => {
@@ -23,11 +25,11 @@ export default function UnauthorizedPage() {
       window.location.search;
 
     const loginUrl =
-      `/public/login?redirectUrl=${encodeURIComponent(
+      `/admin/login?redirectUrl=${encodeURIComponent(
         currentUrl,
       )}`;
 
-    window.location.replace(loginUrl);
+    navigate(loginUrl, { replace: true });
   };
 
   return (

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
+import { NAVIGATION_ITEMS } from "../constants/navigation";
 import mainNavigation from "./main";
 
 jest.mock("@layouts/main_layout", () => ({
@@ -33,4 +34,11 @@ describe("public route composition", () => {
     render(<>{route?.element}</>);
     expect(screen.getByTestId("public-layout").textContent).toBe(page);
   });
+});
+
+it("resolves every visible public menu item to an existing route", () => {
+  const paths = mainNavigation.map((route) => route.path);
+  for (const item of NAVIGATION_ITEMS.filter((item) => item.visible !== false && !item.external)) {
+    expect(paths).toContain(item.path);
+  }
 });

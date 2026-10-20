@@ -27,6 +27,10 @@ export default function MobileDrawer({
       onClose={onClose}
       PaperProps={{
         sx: styles.drawerPaper,
+        id: "public-mobile-navigation",
+        role: "dialog",
+        "aria-modal": true,
+        "aria-label": labels.navigation,
       }}
     >
       <Box sx={styles.container}>

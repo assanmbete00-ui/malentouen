@@ -11,6 +11,7 @@ import {
 } from "@constants/navigation";
 
 export type HeaderLabels = {
+  navigation: string;
   admin: string;
   search: string;
   openMenu: string;
@@ -102,6 +103,7 @@ export default function useHeader() {
     changeLanguage,
 
     labels: {
+      navigation: translate("HEADER_NAVIGATION"),
       admin: translate("HEADER_ADMINISTRATION"),
       search: translate("HEADER_SEARCH"),
       openMenu: translate("HEADER_OPEN_MENU"),

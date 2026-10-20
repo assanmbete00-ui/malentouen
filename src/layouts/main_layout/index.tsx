@@ -36,7 +36,7 @@ export default function MainLayout({
     <Box sx={styles.root}>
       <Header />
 
-      <Box component="main" sx={styles.main(overlayHeader)}>
+      <Box component="main" tabIndex={-1} sx={styles.main(overlayHeader)}>
         {pageContent}
       </Box>
 
