@@ -1,17 +1,11 @@
 import useTranslate from "@hooks/use_translate";
 import { EVENTS } from "@data/events";
+import { formatEventDate } from "../../../../../data/events/transformations";
 
 import { EVENTS_CONFIG } from "../config/events_config";
 
 export default function useEvents() {
   const { translate, currentLanguage } = useTranslate();
-
-  const formatDate = (date: string) =>
-    new Intl.DateTimeFormat(currentLanguage, {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }).format(new Date(`${date}T00:00:00`));
 
   const formatTime = (startTime: string, endTime?: string) =>
     endTime ? `${startTime} – ${endTime}` : startTime;
@@ -30,7 +24,7 @@ export default function useEvents() {
   const items = EVENTS.map((item) => ({
     id: item.id,
     category: translate(item.categoryKey),
-    date: formatDate(item.date),
+    date: formatEventDate(item.date, currentLanguage),
     dateTime: item.date,
     title: translate(item.titleKey),
     location: translate(item.locationKey),

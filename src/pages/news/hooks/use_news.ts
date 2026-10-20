@@ -10,17 +10,11 @@ import {
   NEWS_PROJECTS_DEVELOPMENT,
 } from "../config";
 
+import { formatNewsDate, toNewsArticle } from "../transformations";
 import type { NewsPageData } from "../types";
 
 export default function useNews(): NewsPageData {
-  const { translate } = useTranslate();
-
-  const formatDate = (value: string) =>
-    new Intl.DateTimeFormat(undefined, {
-      day: "2-digit",
-      month: "long",
-      year: "numeric",
-    }).format(new Date(value));
+  const { translate, currentLanguage } = useTranslate();
 
   const banner: NewsPageData["banner"] = {
     background: {
@@ -42,24 +36,11 @@ export default function useNews(): NewsPageData {
     eyebrow: translate(NEWS_FEATURED.eyebrowKey),
     title: translate(NEWS_FEATURED.titleKey),
     description: translate(NEWS_FEATURED.descriptionKey),
-    actionLabel: translate(NEWS_FEATURED.actionLabelKey), 
+    actionLabel: translate(NEWS_FEATURED.actionLabelKey),
 
     article: {
-      id: NEWS_FEATURED.article.id,
-      slug: NEWS_FEATURED.article.slug,
-      image: NEWS_FEATURED.article.image,
-      imageAlt: translate(NEWS_FEATURED.article.imageAltKey),
-      category: {
-        id: NEWS_FEATURED.article.category.id,
-        slug: NEWS_FEATURED.article.category.slug,
-        label: translate(NEWS_FEATURED.article.category.labelKey),
-      },
-      publishedAt: NEWS_FEATURED.article.publishedAt,
-      formattedDate: formatDate(NEWS_FEATURED.article.publishedAt),
+      ...toNewsArticle(NEWS_FEATURED.article, translate, currentLanguage),
       featured: NEWS_FEATURED.article.featured,
-      title: translate(NEWS_FEATURED.article.titleKey),
-      excerpt: translate(NEWS_FEATURED.article.excerptKey),
-      href: NEWS_FEATURED.article.href,
     },
   };
 
@@ -71,22 +52,9 @@ export default function useNews(): NewsPageData {
     actionLabel: translate(NEWS_LATEST.actionLabelKey),
     actionHref: NEWS_LATEST.actionHref,
 
-    items: NEWS_LATEST.items.map((item) => ({
-      id: item.id,
-      slug: item.slug,
-      image: item.image,
-      imageAlt: translate(item.imageAltKey),
-      category: {
-        id: item.category.id,
-        slug: item.category.slug,
-        label: translate(item.category.labelKey),
-      },
-      publishedAt: item.publishedAt,
-      formattedDate: formatDate(item.publishedAt),
-      title: translate(item.titleKey),
-      excerpt: translate(item.excerptKey),
-      href: item.href,
-    })),
+    items: NEWS_LATEST.items.map((item) =>
+      toNewsArticle(item, translate, currentLanguage),
+    ),
   };
 
   const officialUpdates: NewsPageData["officialUpdates"] = {
@@ -102,7 +70,7 @@ export default function useNews(): NewsPageData {
       slug: item.slug,
       type: item.type,
       publishedAt: item.publishedAt,
-      formattedDate: formatDate(item.publishedAt),
+      formattedDate: formatNewsDate(item.publishedAt, currentLanguage),
       title: translate(item.titleKey),
       excerpt: translate(item.excerptKey),
       actionLabel: translate(item.actionLabelKey),
@@ -118,22 +86,9 @@ export default function useNews(): NewsPageData {
     actionLabel: translate(NEWS_COMMUNITY_CULTURE.actionLabelKey),
     actionHref: NEWS_COMMUNITY_CULTURE.actionHref,
 
-    items: NEWS_COMMUNITY_CULTURE.items.map((item) => ({
-      id: item.id,
-      slug: item.slug,
-      image: item.image,
-      imageAlt: translate(item.imageAltKey),
-      category: {
-        id: item.category.id,
-        slug: item.category.slug,
-        label: translate(item.category.labelKey),
-      },
-      publishedAt: item.publishedAt,
-      formattedDate: formatDate(item.publishedAt),
-      title: translate(item.titleKey),
-      excerpt: translate(item.excerptKey),
-      href: item.href,
-    })),
+    items: NEWS_COMMUNITY_CULTURE.items.map((item) =>
+      toNewsArticle(item, translate, currentLanguage),
+    ),
   };
 
   const projectsDevelopment: NewsPageData["projectsDevelopment"] = {
@@ -144,22 +99,9 @@ export default function useNews(): NewsPageData {
     actionLabel: translate(NEWS_PROJECTS_DEVELOPMENT.actionLabelKey),
     actionHref: NEWS_PROJECTS_DEVELOPMENT.actionHref,
 
-    items: NEWS_PROJECTS_DEVELOPMENT.items.map((item) => ({
-      id: item.id,
-      slug: item.slug,
-      image: item.image,
-      imageAlt: translate(item.imageAltKey),
-      category: {
-        id: item.category.id,
-        slug: item.category.slug,
-        label: translate(item.category.labelKey),
-      },
-      publishedAt: item.publishedAt,
-      formattedDate: formatDate(item.publishedAt),
-      title: translate(item.titleKey),
-      excerpt: translate(item.excerptKey),
-      href: item.href,
-    })),
+    items: NEWS_PROJECTS_DEVELOPMENT.items.map((item) =>
+      toNewsArticle(item, translate, currentLanguage),
+    ),
   };
 
   const archive: NewsPageData["archive"] = {

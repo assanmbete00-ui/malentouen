@@ -1,5 +1,6 @@
 import useTranslate from "@hooks/use_translate";
 import { EVENTS } from "@data/events";
+import { formatEventDate, formatEventTime, selectPageEvents } from "../../../data/events/transformations";
 import CEREMONY_IMAGE from "@assets/images/home/gallery/ceremony.png";
 import PALACE_IMAGE from "@assets/images/home/gallery/palace.png";
 import CULTURAL_CEREMONY_IMAGE from "@assets/images/cultures/traditions/ceremonie.png";
@@ -13,58 +14,24 @@ const EVENT_IMAGES: Partial<Record<string, string>> = {
   culture: CULTURAL_CEREMONY_IMAGE,
 };
 
-const toLocalDate = (value: string) => {
-  const [year, month, day] = value.split("-").map(Number);
-  return new Date(year, month - 1, day);
-};
-
 export default function useEvents(): EventsPageData {
   const { translate, currentLanguage } = useTranslate();
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const formatDate = (value: string) =>
-    new Intl.DateTimeFormat(currentLanguage, {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }).format(toLocalDate(value));
-
-  const formatTime = (date: string, start: string, end?: string) => {
-    const format = (time: string) =>
-      new Intl.DateTimeFormat(currentLanguage, {
-        hour: "2-digit",
-        minute: "2-digit",
-      }).format(new Date(`${date}T${time}`));
-
-    return end ? `${format(start)} – ${format(end)}` : format(start);
-  };
 
   const mapEvent = (item: (typeof EVENTS)[number]): EventsItem => ({
     id: item.id,
     image: EVENT_IMAGES[item.id] ?? "",
     imageAlt: translate(item.titleKey),
     category: translate(item.categoryKey),
-    date: formatDate(item.date),
+    date: formatEventDate(item.date, currentLanguage),
     dateTime: `${item.date}T${item.startTime}`,
     title: translate(item.titleKey),
     location: translate(item.locationKey),
-    time: formatTime(item.date, item.startTime, item.endTime),
+    time: formatEventTime(item.date, item.startTime, currentLanguage, item.endTime),
   });
 
-  const sortByDate = (a: (typeof EVENTS)[number], b: (typeof EVENTS)[number]) =>
-    toLocalDate(a.date).getTime() - toLocalDate(b.date).getTime() ||
-    a.startTime.localeCompare(b.startTime);
-
-  const upcomingItems = EVENTS.filter((item) => toLocalDate(item.date) >= today)
-    .sort(sortByDate)
-    .map(mapEvent);
-
-  const pastItems = EVENTS.filter((item) => toLocalDate(item.date) < today)
-    .sort((a, b) => sortByDate(b, a))
-    .map(mapEvent)
-    .map(({ time, ...item }) => item);
+  const selected = selectPageEvents(EVENTS, new Date());
+  const upcomingItems = selected.upcoming.map(mapEvent);
+  const pastItems = selected.past.map(mapEvent).map(({ time, ...item }) => item);
 
   return {
     banner: {
