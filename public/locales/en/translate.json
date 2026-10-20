@@ -12,6 +12,7 @@
   "HOME_HERO_STAT_VILLAGES": "Villages",
   "HOME_HERO_STAT_EVENTS": "Cultural events",
 
+  "HOME_CHIEF_MESSAGE_ACTION": "Discover the Chiefdom",
   "HOME_HISTORY_EYEBROW": "Our Heritage",
   "HOME_HISTORY_TITLE": "Our History",
   "HOME_HISTORY_DESCRIPTION": "For several centuries, the Traditional Chiefdom of Malentouen has embodied a living heritage passed down from generation to generation. Guardian of our customs, our traditional authority and our collective memory, it remains a symbol of unity, stability and identity for the entire community.",
@@ -211,6 +212,7 @@
   "LOGIN_FORGOT_BACK": "Back to sign in",
   "POLICY_TITLE": "Privacy policy",
   "POLICY_PLACEHOLDER": "Our privacy policy will be published here soon.",
+  "ABOUT_EXPLORE_PLATFORM_ACTION": "Explore",
   "ABOUT_BANNER_EYEBROW": "About the Institution",
   "ABOUT_BANNER_TITLE": "The Traditional Chiefdom of Malentouen",
   "ABOUT_BANNER_DESCRIPTION": "Discover an institution deeply rooted in history, preserving traditions while promoting unity, cultural heritage, and the sustainable development of its community.",
@@ -542,6 +544,7 @@
   "CONTACT_OVERVIEW_TITLE": "The Malentouen Chiefdom remains close to its community",
   "HEADER_ADMINISTRATION": "Administration",
   "HEADER_SEARCH": "Open search",
+  "back_to_login": "Back to login",
   "HEADER_NAVIGATION": "Main navigation",
   "HEADER_OPEN_MENU": "Open menu",
   "HEADER_CLOSE_MENU": "Close menu",
