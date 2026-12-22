@@ -22,12 +22,12 @@ const button = (transparent: boolean): SxProps<Theme> => ({
 
   "&:hover": {
     bgcolor: transparent ? "rgba(255,255,255,0.2)" : "action.hover",
-    color: transparent ? "common.white" : "secondary.main",
+    color: transparent ? "common.white" : "primary.main",
   },
 
   "&:focus-visible": {
     outline: "2px solid",
-    outlineColor: transparent ? "common.white" : "secondary.main",
+    outlineColor: transparent ? "common.white" : "primary.main",
     outlineOffset: 2,
   },
 });

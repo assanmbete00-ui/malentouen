@@ -1,3 +1,4 @@
 export type DrawerHeaderProps = {
-  onClose?: () => void;
+  onClose: () => void;
+  closeLabel: string;
 };

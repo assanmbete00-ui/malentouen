@@ -29,7 +29,7 @@ const item = (
       transparent && isDesktop
         ? "common.white"
         : active && !isFooter
-          ? "secondary.main"
+          ? "primary.main"
           : isFooter
             ? "inherit"
             : "text.primary",
@@ -51,7 +51,7 @@ const item = (
       color:
         transparent && isDesktop
           ? "common.white"
-          : "secondary.main",
+          : "primary.main",
 
       bgcolor:
         transparent && isDesktop
@@ -68,7 +68,7 @@ const item = (
       outlineColor:
         transparent && isDesktop
           ? "common.white"
-          : "secondary.main",
+          : "primary.main",
       outlineOffset: 2,
     },
 

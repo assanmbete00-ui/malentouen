@@ -21,6 +21,7 @@ const mainNavigation: RouteObject[] = [
       <MainLayout
         bgColor="secondary"
         disableContainer
+        headerMode="overlay"
       >
         <Home />
       </MainLayout>
@@ -33,6 +34,7 @@ const mainNavigation: RouteObject[] = [
       <MainLayout
         bgColor="secondary"
         disableContainer
+        headerMode="overlay"
       >
         <About />
       </MainLayout>
@@ -45,6 +47,7 @@ const mainNavigation: RouteObject[] = [
       <MainLayout
         bgColor="secondary"
         disableContainer
+        headerMode="overlay"
       >
         <Events />
       </MainLayout>
@@ -57,6 +60,7 @@ const mainNavigation: RouteObject[] = [
       <MainLayout
         bgColor="secondary"
         disableContainer
+        headerMode="overlay"
       >
         <Cultures />
       </MainLayout>
@@ -69,6 +73,7 @@ const mainNavigation: RouteObject[] = [
       <MainLayout
         bgColor="secondary"
         disableContainer
+        headerMode="overlay"
       >
         <News />
       </MainLayout>
@@ -77,14 +82,7 @@ const mainNavigation: RouteObject[] = [
   },
   {
     path: "/news/:slug",
-    element: (
-      <MainLayout
-        bgColor="secondary"
-        disableContainer
-      >
-        <NewsArticle />
-      </MainLayout>
-    ),
+    element: <NewsArticle />,
     errorElement: <ErrorPage />,
   },
   {
@@ -93,6 +91,7 @@ const mainNavigation: RouteObject[] = [
       <MainLayout
         bgColor="secondary"
         disableContainer
+        headerMode="overlay"
       >
         <Projects />
       </MainLayout>
@@ -105,6 +104,7 @@ const mainNavigation: RouteObject[] = [
       <MainLayout
         bgColor="secondary"
         disableContainer
+        headerMode="overlay"
       >
         <Partners />
       </MainLayout>
@@ -117,6 +117,7 @@ const mainNavigation: RouteObject[] = [
       <MainLayout
         bgColor="secondary"
         disableContainer
+        headerMode="overlay"
       >
         <Contact />
       </MainLayout>

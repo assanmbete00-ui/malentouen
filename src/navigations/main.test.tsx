@@ -5,7 +5,7 @@ import mainNavigation from "./main";
 
 jest.mock("@layouts/main_layout", () => ({
   __esModule: true,
-  default: ({ children }: { children: ReactNode }) => <main data-testid="public-layout">{children}</main>,
+  default: ({ children, headerMode }: { children: ReactNode; headerMode?: string }) => <main data-testid="public-layout" data-mode={headerMode}>{children}</main>,
 }), { virtual: true });
 jest.mock("@pages/error", () => ({ __esModule: true, default: () => <div>Error</div> }), { virtual: true });
 jest.mock("@pages/home", () => ({ __esModule: true, default: () => <div>Home</div> }), { virtual: true });
@@ -29,10 +29,11 @@ describe("public route composition", () => {
     expect(mainNavigation.map((route) => route.path)).toEqual(publicPages.map(([path]) => path));
   });
 
-  it.each(publicPages)("keeps %s associated with %s inside the public layout", (path, page) => {
+  it.each(publicPages.filter(([path]) => path !== "/news/:slug"))("keeps %s associated with %s inside the overlay layout", (path, page) => {
     const route = mainNavigation.find((item) => item.path === path);
     render(<>{route?.element}</>);
     expect(screen.getByTestId("public-layout").textContent).toBe(page);
+    expect(screen.getByTestId("public-layout").getAttribute("data-mode")).toBe("overlay");
   });
 });
 
@@ -41,4 +42,11 @@ it("resolves every visible public menu item to an existing route", () => {
   for (const item of NAVIGATION_ITEMS.filter((item) => item.visible !== false && !item.external)) {
     expect(paths).toContain(item.path);
   }
+});
+
+it("lets the article composition choose its layout from the resolved article", () => {
+  const route = mainNavigation.find((item) => item.path === "/news/:slug");
+  render(<>{route?.element}</>);
+  expect(screen.getByText("NewsArticle")).toBeTruthy();
+  expect(screen.queryByTestId("public-layout")).toBeNull();
 });

@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FocusEvent } from "react";
 import { useLocation } from "react-router-dom";
 import useTranslate from "@hooks/use_translate";
+import type { PublicHeaderMode } from "@constants/layout";
 
 import { HEADER_CONFIG } from "../config/header_config";
 import {
   isNavigationItemActive,
   NAVIGATION_ITEMS,
-  supportsTransparentHeader,
   type PreparedNavigationItem,
 } from "@constants/navigation";
 
@@ -21,14 +21,17 @@ export type HeaderLabels = {
   english: string;
 };
 
-export default function useHeader() {
-  const { pathname } = useLocation();
+export default function useHeader(mode: PublicHeaderMode = "solid") {
+  const { pathname, hash } = useLocation();
   const { currentLanguage, changeLanguage, translate } = useTranslate();
 
   const language: "fr" | "en" = currentLanguage.startsWith("en") ? "en" : "fr";
 
-  const [isSticky, setIsSticky] = useState(false);
+  const [isSticky, setIsSticky] = useState(
+    () => HEADER_CONFIG.ENABLE_STICKY && window.scrollY > HEADER_CONFIG.SCROLL_TRIGGER,
+  );
   const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
@@ -48,7 +51,7 @@ export default function useHeader() {
   useEffect(() => {
     setDrawerOpen(false);
     setIsHovered(false);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   const openDrawer = () => setDrawerOpen(true);
 
@@ -64,11 +67,17 @@ export default function useHeader() {
     if (HEADER_CONFIG.ENABLE_SOLID_ON_HOVER) setIsHovered(false);
   };
 
-  const canUseTransparentHeader = supportsTransparentHeader(pathname);
+  const handleFocus = () => setHasFocus(true);
+  const handleBlur = (event: FocusEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setHasFocus(false);
+    }
+  };
 
   const isTransparent =
     HEADER_CONFIG.ENABLE_TRANSPARENT_HEADER &&
-    canUseTransparentHeader &&
+    mode === "overlay" &&
+    !hasFocus &&
     !isSticky &&
     !isHovered &&
     !drawerOpen;
@@ -94,6 +103,8 @@ export default function useHeader() {
     openDrawer,
     closeDrawer,
     toggleDrawer,
+    handleFocus,
+    handleBlur,
     handleMouseEnter,
     handleMouseLeave,
 

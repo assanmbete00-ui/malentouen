@@ -34,7 +34,7 @@ export default function MobileDrawer({
       }}
     >
       <Box sx={styles.container}>
-        <DrawerHeader />
+        <DrawerHeader onClose={onClose} closeLabel={labels.closeMenu} />
 
         <DrawerNavigation items={navigation} onItemClick={onClose} />
 

@@ -1,3 +1,5 @@
+import MainLayout from "@layouts/main_layout";
+
 import useNewsArticle from "../hooks/use_news_article";
 
 import ArticleContent from "./sub_components/article_content";
@@ -9,17 +11,19 @@ export default function NewsArticle() {
 
   if (isNotFound || !article) {
     return (
-      <ArticleNotFound
-        title={notFound.title}
-        description={notFound.description}
-        actionLabel={notFound.actionLabel}
-        actionHref={notFound.actionHref}
-      />
+      <MainLayout disableContainer>
+        <ArticleNotFound
+          title={notFound.title}
+          description={notFound.description}
+          actionLabel={notFound.actionLabel}
+          actionHref={notFound.actionHref}
+        />
+      </MainLayout>
     );
   }
 
   return (
-    <>
+    <MainLayout disableContainer headerMode="overlay">
       <ArticleHeader
         background={{ image: article.image, alt: article.imageAlt }}
         breadcrumb={article.breadcrumb ?? []}
@@ -37,6 +41,6 @@ export default function NewsArticle() {
         actionLabel={article.action?.label ?? ""}
         actionHref={article.action?.href ?? "/news"}
       />
-    </>
+    </MainLayout>
   );
 }

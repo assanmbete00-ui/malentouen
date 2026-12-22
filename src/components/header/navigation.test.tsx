@@ -1,4 +1,10 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { getContrastRatio } from "@mui/material/styles";
+import { unstable_styleFunctionSx as resolveSx } from "@mui/system";
+import theme from "../../constants/theme";
+import navigationStyles from "./sub_components/navigation_item/styles";
+import languageStyles from "./sub_components/language_selector/styles";
+import drawerLanguageStyles from "./sub_components/mobile_drawer/sub_components/drawer_language/styles";
 import userEvent from "@testing-library/user-event";
 import ScrollToTop from "../scroll_to_top";
 import { createInstance } from "i18next";
@@ -99,4 +105,51 @@ it("routes internal buttons through the basename and leaves external and mail li
   expect(screen.getByRole("button", { name: "Submit" }).getAttribute("type")).toBe("submit");
   fireEvent.click(screen.getByRole("link", { name: "Contact" }));
   expect(screen.getByTestId("location").textContent).toBe("/contact");
+});
+
+it("uses a solid surface by default and only overlays when explicitly allowed", async () => {
+  const i18n = createInstance();
+  await i18n.init({ lng: "fr", resources: { fr: { translation: fr } } });
+  const view = (mode?: "solid" | "overlay") => <I18nextProvider i18n={i18n}>
+    <MemoryRouter><Header mode={mode} /><button>Outside</button></MemoryRouter>
+  </I18nextProvider>;
+  const { container, rerender } = render(view());
+  const header = container.querySelector("header")!;
+  expect(getComputedStyle(header).backgroundColor).not.toBe("transparent");
+  rerender(view("overlay"));
+  expect(getComputedStyle(header).backgroundColor).toBe("transparent");
+  const home = within(header).getByRole("link", { name: /logo|Malentouen/i });
+  act(() => home.focus());
+  expect(getComputedStyle(header).backgroundColor).not.toBe("transparent");
+  expect(document.activeElement).toBe(home);
+  act(() => screen.getByRole("button", { name: "Outside" }).focus());
+  expect(getComputedStyle(header).backgroundColor).toBe("transparent");
+  Object.defineProperty(window, "scrollY", { configurable: true, value: 120 });
+  fireEvent.scroll(window);
+  expect(getComputedStyle(header).backgroundColor).not.toBe("transparent");
+  Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+  fireEvent.scroll(window);
+  fireEvent.mouseEnter(header);
+  expect(getComputedStyle(header).backgroundColor).not.toBe("transparent");
+  fireEvent.mouseLeave(header);
+  expect(getComputedStyle(header).backgroundColor).toBe("transparent");
+});
+
+it("closes through the translated internal drawer control and restores focus", async () => {
+  await setup();
+  const trigger = screen.getByRole("button", { name: fr.HEADER_OPEN_MENU });
+  act(() => trigger.focus());
+  fireEvent.click(trigger);
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: fr.HEADER_CLOSE_MENU }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  expect(document.activeElement).toBe(trigger);
+});
+
+
+it("keeps active navigation and language text at AA contrast on the solid surface", () => {
+  for (const sx of [navigationStyles.item(true, "desktop", false), languageStyles.button(true, false), drawerLanguageStyles.item(true)]) {
+    const style = resolveSx({ theme, sx }) as { color: string; "&:focus-visible": { outlineColor: string } };
+    expect(getContrastRatio(style.color, theme.palette.background.paper)).toBeGreaterThanOrEqual(4.5);
+    expect(getContrastRatio(style["&:focus-visible"].outlineColor, theme.palette.background.paper)).toBeGreaterThanOrEqual(3);
+  }
 });

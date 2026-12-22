@@ -13,7 +13,7 @@ export default function TopBar({
   transparent = false,
 }: TopBarProps) {
   return (
-    <Box component="section" sx={styles.container(transparent)}>
+    <Box component="section" data-public-top-bar sx={styles.container(transparent)}>
       <Box sx={styles.inner}>
         <Box sx={styles.left}>
           <Typography sx={styles.infoItem}>

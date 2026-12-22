@@ -11,21 +11,24 @@ import MobileButton from "./sub_components/mobile_button";
 import MobileDrawer from "./sub_components/mobile_drawer";
 
 import styles from "./styles";
+import type { PublicHeaderMode } from "@constants/layout";
 
-export default function Header() {
+export default function Header({ mode = "solid" }: { mode?: PublicHeaderMode }) {
   const {
     isSticky,
     isTransparent,
     drawerOpen,
     toggleDrawer,
     closeDrawer,
+    handleFocus,
+    handleBlur,
     handleMouseEnter,
     handleMouseLeave,
     navigation,
     currentLanguage,
     changeLanguage,
     labels,
-  } = useHeader();
+  } = useHeader(mode);
 
   const isCompact = isSticky && HEADER_CONFIG.ENABLE_COMPACT_ON_SCROLL;
   const showShadow = isSticky && HEADER_CONFIG.ENABLE_SCROLL_SHADOW;
@@ -33,6 +36,9 @@ export default function Header() {
   return (
     <Box
       component="header"
+      data-public-header
+      onFocus={handleFocus}
+      onBlur={handleBlur}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       sx={styles.root(isTransparent, showShadow)}

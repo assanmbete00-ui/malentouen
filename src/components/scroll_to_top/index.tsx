@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { PUBLIC_HEADER_HEIGHT } from "@constants/layout";
 import { useLocation } from "react-router-dom";
 
 export default function ScrollToTop() {
@@ -14,7 +15,12 @@ export default function ScrollToTop() {
         return;
       }
       if (!target) return;
-      const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+      const header = document.querySelector("[data-public-header]");
+      const topBar = header?.querySelector("[data-public-top-bar]");
+      // Reserve the expanded height so compacting cannot hide a target near the threshold.
+      const headerHeight = header
+        ? PUBLIC_HEADER_HEIGHT + (topBar?.getBoundingClientRect().height ?? 0)
+        : 0;
       window.scrollTo(0, Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight));
     } else {
       window.scrollTo(0, 0);

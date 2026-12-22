@@ -20,22 +20,22 @@ const button = (
   fontWeight: active ? 800 : 600,
   color: transparent
     ? active
-      ? "secondary.light"
+      ? "common.white"
       : "rgba(255,255,255,0.82)"
     : active
-      ? "secondary.main"
+      ? "primary.main"
       : "text.secondary",
   cursor: "pointer",
   transition: "color .25s ease",
   lineHeight: 1,
 
   "&:hover": {
-    color: transparent ? "common.white" : "secondary.main",
+    color: transparent ? "common.white" : "primary.main",
   },
 
   "&:focus-visible": {
     outline: "2px solid",
-    outlineColor: transparent ? "common.white" : "secondary.main",
+    outlineColor: transparent ? "common.white" : "primary.main",
     outlineOffset: 2,
     borderRadius: "2px",
   },
