@@ -21,18 +21,18 @@ const item = (active: boolean): SxProps<Theme> => ({
   width: "100%",
   py: 1,
   cursor: "pointer",
-  color: active ? "secondary.main" : "text.secondary",
+  color: active ? "primary.main" : "text.secondary",
   fontWeight: active ? 700 : 500,
   fontSize: "inherit",
   transition: "color .2s ease",
 
   "&:hover": {
-    color: "secondary.main",
+    color: "primary.main",
   },
 
   "&:focus-visible": {
     outline: "2px solid",
-    outlineColor: "secondary.main",
+    outlineColor: "primary.main",
     outlineOffset: 2,
     borderRadius: "2px",
   },

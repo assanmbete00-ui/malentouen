@@ -1,7 +1,6 @@
 import useTranslate from "@hooks/use_translate";
 
-import { PARTNERS } from "@data/partners";
-import { PARTNERS_ASSETS } from "../config/partners_assets";
+import { PARTNERS, PARTNERS_ASSETS } from "@data/partners";
 import { PARTNERS_CONFIG } from "../config/partners_config";
 
 export default function usePartners() {

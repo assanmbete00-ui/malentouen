@@ -32,5 +32,3 @@ export type CultureOptions = {
   showItems: boolean;
   showAction: boolean;
 };
-
-export type CultureProps = {};

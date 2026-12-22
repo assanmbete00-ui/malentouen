@@ -1,31 +1,22 @@
 import type { SxProps, Theme } from "@mui/material";
 
 const link: SxProps<Theme> = {
+  position: "relative",
   display: "flex",
   alignItems: "center",
-  width: "fit-content",
-  color: "primary.contrastText",
-  opacity: 0.9,
-  textDecoration: "none",
+  py: 0.5,
+  color: "inherit",
   fontSize: 14,
   fontWeight: 500,
-  transition: "all .25s ease",
-
-  "&:hover": {
-    color: "secondary.main",
-    opacity: 1,
-    transform: "translateX(4px)",
+  textDecoration: "none",
+  whiteSpace: "nowrap",
+  transition: (theme) => theme.transitions.create(["color", "background-color", "opacity"], { duration: 250 }),
+  "&:hover": { color: "secondary.main" },
+  "&:focus-visible": {
+    outline: "2px solid",
+    outlineColor: "secondary.main",
+    outlineOffset: 2,
   },
 };
 
-const icon: SxProps<Theme> = {
-  fontSize: 18,
-  mr: 0.4,
-  color: "secondary.main",
-  transition: "inherit",
-};
-
-export default {
-  link,
-  icon,
-};
+export default { link };

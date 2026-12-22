@@ -33,7 +33,7 @@ export const actionItem: SxProps<Theme> = {
   gap: 1.5,
   px: 1.5,
   py: 1.25,
-  borderRadius: radius.md,
+  borderRadius: `${radius.md}px`,
   cursor: "pointer",
   color: "text.secondary",
   textDecoration: "none",

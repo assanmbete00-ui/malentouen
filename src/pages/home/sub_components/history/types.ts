@@ -26,5 +26,3 @@ export type HistoryOptions = {
   showTimeline: boolean;
   showAction: boolean;
 };
-
-export type HistoryProps = {};

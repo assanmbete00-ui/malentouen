@@ -10,6 +10,11 @@ const button: SxProps<Theme> = {
   height: 46,
   borderRadius: 1,
   fontWeight: 700,
+  "&:focus-visible": {
+    outline: "2px solid",
+    outlineColor: "primary.main",
+    outlineOffset: 3,
+  },
 };
 
 export default {

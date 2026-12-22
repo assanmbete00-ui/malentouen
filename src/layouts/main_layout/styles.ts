@@ -1,6 +1,6 @@
 import type { SxProps, Theme } from "@mui/material";
 
-import { HEADER_CONFIG } from "@components/header/config/header_config";
+import { PUBLIC_HEADER_HEIGHT, PUBLIC_TOP_BAR_HEIGHT } from "@constants/layout";
 
 const root: SxProps<Theme> = {
   display: "flex",
@@ -25,8 +25,8 @@ const main = (overlayHeader: boolean): SxProps<Theme> => ({
   pt: overlayHeader
     ? 0
     : {
-        xs: `${HEADER_CONFIG.HEADER_HEIGHT}px`,
-        md: `${HEADER_CONFIG.TOP_BAR_HEIGHT + HEADER_CONFIG.HEADER_HEIGHT}px`,
+        xs: `${PUBLIC_HEADER_HEIGHT}px`,
+        md: `${PUBLIC_TOP_BAR_HEIGHT + PUBLIC_HEADER_HEIGHT}px`,
       },
 });
 

@@ -15,6 +15,8 @@ export default function MobileButton({
   return (
     <IconButton
       aria-label={open ? closeLabel : openLabel}
+      aria-expanded={open}
+      aria-controls={open ? "public-mobile-navigation" : undefined}
       onClick={onClick}
       sx={styles.button(transparent)}
     >

@@ -3,7 +3,6 @@ import { type RouteObject } from "react-router-dom";
 import ErrorPage from "@pages/error";
 
 import MainLayout from "@layouts/main_layout";
-import { MainPageContextProvider } from "@contexts/page_context/main/main_page_context";
 
 import Home from "@pages/home";
 import About from "@pages/about";
@@ -21,8 +20,8 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
+        headerMode="overlay"
       >
         <Home />
       </MainLayout>
@@ -34,8 +33,8 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
+        headerMode="overlay"
       >
         <About />
       </MainLayout>
@@ -47,8 +46,8 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
+        headerMode="overlay"
       >
         <Events />
       </MainLayout>
@@ -60,8 +59,8 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
+        headerMode="overlay"
       >
         <Cultures />
       </MainLayout>
@@ -73,8 +72,8 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
+        headerMode="overlay"
       >
         <News />
       </MainLayout>
@@ -83,15 +82,7 @@ const mainNavigation: RouteObject[] = [
   },
   {
     path: "/news/:slug",
-    element: (
-      <MainLayout
-        bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
-        disableContainer
-      >
-        <NewsArticle />
-      </MainLayout>
-    ),
+    element: <NewsArticle />,
     errorElement: <ErrorPage />,
   },
   {
@@ -99,8 +90,8 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
+        headerMode="overlay"
       >
         <Projects />
       </MainLayout>
@@ -112,8 +103,8 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
+        headerMode="overlay"
       >
         <Partners />
       </MainLayout>
@@ -125,8 +116,8 @@ const mainNavigation: RouteObject[] = [
     element: (
       <MainLayout
         bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
         disableContainer
+        headerMode="overlay"
       >
         <Contact />
       </MainLayout>

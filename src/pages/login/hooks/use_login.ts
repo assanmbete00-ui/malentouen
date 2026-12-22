@@ -55,18 +55,10 @@ export default function useLogin(): LoginPageData {
 
     if (!validate()) return;
 
-    const credentials: LoginCredentials = {
-      email: values.email.trim().toLowerCase(),
-      password: values.password,
-    };
-
     try {
       setIsSubmitting(true);
 
-      // Future authentication request:
-      // await login(credentials);
-
-      console.log("Login credentials:", credentials);
+      // Future authentication request.
     } finally {
       setIsSubmitting(false);
     }

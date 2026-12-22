@@ -6,7 +6,7 @@ export const root: SxProps<Theme> = {
   flexDirection: { xs: "column", sm: "row" },
   alignItems: { xs: "flex-start", sm: "center" },
   justifyContent: "space-between",
-  gap: { xs: spacing.md, sm: spacing.lg },
+  gap: { xs: `${spacing.md}px`, sm: `${spacing.lg}px` },
   mb: { xs: 3, md: 4 },
 };
 

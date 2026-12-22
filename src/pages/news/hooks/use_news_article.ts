@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import useTranslate from "@hooks/use_translate";
 
 import { getNewsArticleBySlug } from "../data";
+import { toNewsArticle } from "../transformations";
 import type { NewsArticleItem } from "../types";
 
 export type UseNewsArticleResult = {
@@ -18,7 +19,7 @@ export type UseNewsArticleResult = {
 
 export default function useNewsArticle(): UseNewsArticleResult {
   const { slug } = useParams<{ slug: string }>();
-  const { translate } = useTranslate();
+  const { translate, currentLanguage } = useTranslate();
   const source = slug ? getNewsArticleBySlug(slug) : undefined;
   const notFound = {
     title: translate("NEWS_ARTICLE_NOT_FOUND_TITLE"),
@@ -31,39 +32,18 @@ export default function useNewsArticle(): UseNewsArticleResult {
     return { article: undefined, isNotFound: true, notFound };
   }
 
-  const formattedDate = new Intl.DateTimeFormat(undefined, {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(source.publishedAt));
-
-  const title = translate(source.titleKey);
-  const excerpt = translate(source.excerptKey);
-  const categoryLabel = translate(source.category.labelKey);
+  const article = toNewsArticle(source, translate, currentLanguage);
   const backLabel = translate("NEWS_ARTICLE_NOT_FOUND_BACK");
 
   return {
     isNotFound: false,
     notFound,
     article: {
-      id: source.id,
-      slug: source.slug,
-      image: source.image,
-      imageAlt: translate(source.imageAltKey),
-      category: {
-        id: source.category.id,
-        slug: source.category.slug,
-        label: categoryLabel,
-      },
-      publishedAt: source.publishedAt,
-      formattedDate,
-      title,
-      excerpt,
-      href: source.href,
+      ...article,
       breadcrumb: [
         { label: translate("NAVIGATION_HOME"), href: "/" },
         { label: translate("NAVIGATION_NEWS"), href: "/news" },
-        { label: title },
+        { label: article.title },
       ],
       action: {
         label: backLabel,

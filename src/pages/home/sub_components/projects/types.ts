@@ -24,5 +24,3 @@ export type ProjectsOptions = {
   showItems: boolean;
   showAction: boolean;
 };
-
-export type ProjectsProps = {};

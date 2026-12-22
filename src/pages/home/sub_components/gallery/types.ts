@@ -23,5 +23,3 @@ export type GalleryOptions = {
   showItems: boolean;
   showAction: boolean;
 };
-
-export type GalleryProps = {};

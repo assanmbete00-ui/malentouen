@@ -11,7 +11,10 @@ import ContactLocation from "./sub_components/contact_location";
 export default function Contact() {
   const data = useContact();
 
-  const form = useContactForm(data.form);
+  const form = useContactForm({
+    requiredMessage: data.form.requiredMessage,
+    invalidEmailMessage: data.form.invalidEmailMessage,
+  });
 
   return (
     <>

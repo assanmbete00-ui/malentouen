@@ -1,4 +1,5 @@
 import type { SxProps, Theme } from "@mui/material";
+import { PUBLIC_HEADER_HEIGHT, PUBLIC_COMPACT_HEADER_HEIGHT } from "@constants/layout";
 
 const root = (
   isTransparent: boolean,
@@ -26,7 +27,7 @@ const main = (
   isCompact: boolean,
   isTransparent: boolean,
 ): SxProps<Theme> => ({
-  height: isCompact ? 72 : 88,
+  height: isCompact ? PUBLIC_COMPACT_HEADER_HEIGHT : PUBLIC_HEADER_HEIGHT,
 
   display: "flex",
   alignItems: "center",

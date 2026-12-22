@@ -13,13 +13,13 @@ const button = (compact: boolean): SxProps<Theme> => ({
 
   "&:hover": {
     bgcolor: alpha(SECONDARY, 0.12),
-    color: "secondary.main",
+    color: "primary.main",
     transform: "translateY(-2px)",
   },
 
   "&:focus-visible": {
     outline: "2px solid",
-    outlineColor: "secondary.main",
+    outlineColor: "primary.main",
     outlineOffset: 2,
   },
 });

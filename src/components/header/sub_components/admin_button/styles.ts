@@ -18,6 +18,11 @@ const button = (
   px: 3,
   borderRadius: 1,
   fontWeight: 700,
+  "&:focus-visible": {
+    outline: "2px solid",
+    outlineColor: "primary.main",
+    outlineOffset: 3,
+  },
   fontSize: 14,
   textTransform: "none",
 

@@ -15,7 +15,9 @@ const INITIAL_VALUES: ContactFormValues = {
   message: "",
 };
 
-export default function useContactForm(data: ContactFormData) {
+export default function useContactForm(
+  data: Pick<ContactFormData, "requiredMessage" | "invalidEmailMessage">,
+) {
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<ContactFormErrors>({});
 

@@ -24,5 +24,3 @@ export type ContactOptions = {
   showInformation: boolean;
   showAction: boolean;
 };
-
-export type ContactProps = {};

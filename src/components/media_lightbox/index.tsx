@@ -1,4 +1,4 @@
-import { useCallback, useEffect, type ReactElement } from "react";
+import { useCallback, useEffect, useId, type ReactElement } from "react";
 import { Box, Dialog, IconButton, Typography } from "@mui/material";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import NavigateBeforeRoundedIcon from "@mui/icons-material/NavigateBeforeRounded";
@@ -16,6 +16,7 @@ export default function MediaLightbox({
   onClose,
   onChange,
 }: MediaLightboxProps): ReactElement | null {
+  const titleId = useId();
   const total = items.length;
   const activeItem = items[activeIndex];
   const hasMultipleItems = total > 1;
@@ -54,11 +55,15 @@ export default function MediaLightbox({
   return (
     <Dialog
       open={open}
+      aria-labelledby={activeItem.title ? titleId : undefined}
       onClose={onClose}
       fullScreen
       maxWidth={false}
       sx={styles.dialog}
-      slotProps={{ backdrop: { sx: styles.backdrop } }}
+      slotProps={{
+        backdrop: { sx: styles.backdrop },
+        paper: { "aria-label": activeItem.title ? undefined : activeItem.alt },
+      }}
     >
       <Box sx={styles.root}>
         <Box sx={styles.header}>
@@ -103,7 +108,7 @@ export default function MediaLightbox({
 
         <Box sx={styles.footer}>
           {activeItem.title && (
-            <Typography component="p" sx={styles.title}>
+            <Typography id={titleId} component="p" sx={styles.title}>
               {activeItem.title}
             </Typography>
           )}

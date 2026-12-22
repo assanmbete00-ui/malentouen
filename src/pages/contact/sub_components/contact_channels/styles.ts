@@ -7,7 +7,7 @@ const grid: SxProps<Theme> = {
     sm: "repeat(2, 1fr)",
     md: "repeat(3, 1fr)",
   },
-  gap: {sx:2, md:4},
+  gap: { xs: 2, md: 4 },
   mt: { xs: 3.5, md: 5 },
 };
 

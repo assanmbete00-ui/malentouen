@@ -40,7 +40,7 @@ const container = (
 
   "&:focus-visible": {
     outline: "2px solid",
-    outlineColor: "secondary.main",
+    outlineColor: variant === "footer" ? "secondary.main" : "primary.main",
     outlineOffset: 3,
   },
 });

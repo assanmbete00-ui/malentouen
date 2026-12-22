@@ -26,5 +26,3 @@ export type NewsOptions = {
   showItems: boolean;
   showAction: boolean;
 };
-
-export type NewsProps = {};

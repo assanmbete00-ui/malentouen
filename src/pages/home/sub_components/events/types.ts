@@ -26,5 +26,3 @@ export type EventsOptions = {
   showItems: boolean;
   showAction: boolean;
 };
-
-export type EventsProps = {};
